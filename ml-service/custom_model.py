@@ -197,8 +197,7 @@ def evaluate_model(model, test_data):
     print("\n--- Test Results ---\n")
     for text, true_label in test_data:
         pred = model.predict(text)
-        print(f"Text: {text}")
-        print(f"True: {true_label}, Predicted: {pred}\n")
+
         if pred == true_label:
             correct += 1
     accuracy = correct / total if total > 0 else 0

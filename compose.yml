@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:14
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: anjali@12
+      POSTGRES_DB: complaints_db
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build:
+      context: web_server
+      dockerfile: Dockerfile
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: anjali@12
+      DB_NAME: complaints_db
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    restart: on-failure
+
+  # ml:
+  #   build:
+  #     context: ./ml-services
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "8000:8000"
+  #   restart: on-failure
+
+volumes:
+  db-data:
