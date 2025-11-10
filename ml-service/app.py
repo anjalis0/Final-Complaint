@@ -1,7 +1,6 @@
 import json
 import logging
 from contextlib import asynccontextmanager
-
 from fastapi import FastAPI
 from pydantic import BaseModel
 from custom_model import vector_tfidf_model, parse_sentiment_file, parse_priority_file
@@ -43,12 +42,6 @@ async def predict(request: PredictRequest):
     sentiment = sentiment_vector.predict(request.text)
     priority = priority_vector.predict(request.text)
 
-    if priority == 'high':
-        priority = "5"
-    elif priority == 'medium':
-        priority = "3"
-    else:
-        priority = "1"
 
-    return json.dumps({"sentiment": sentiment, "priority": priority})
+    return {"sentiment": sentiment, "priority": priority}
 

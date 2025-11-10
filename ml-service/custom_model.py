@@ -65,8 +65,6 @@ class VectorNaiveBayesTFIDF:
     def build_vocab_and_df(self, dataset):
         logging.info(f"Building vocabulary and document frequencies from {len(dataset)} documents")
         for i, (text, _) in enumerate(dataset):
-            # if i % 1000 == 0 and i > 0:
-            #     logging.info(f"Processed {i}/{len(dataset)} documents for vocabulary building")
             words = set(self.tokenize(text))
             self.vocab.update(words)
             for w in words:
@@ -111,9 +109,6 @@ class VectorNaiveBayesTFIDF:
         
         logging.info("Step 2: Processing training documents and computing TF-IDF scores")
         for i, (text, label) in enumerate(dataset):
-            # if i % 1000 == 0:
-            #     logging.info(f"Processing document {i+1}/{len(dataset)} (Label: {label})")
-
             self.doc_counts[label] += 1
             tfidf_vec = self.vectorize(text)
             for word, val in tfidf_vec.items():
@@ -129,22 +124,26 @@ class VectorNaiveBayesTFIDF:
         logging.info("=" * 50)
 
     # -------- Prediction --------
-    def predict(self, text):
-        logging.info(f"Making prediction for text: {text[:100]}{'...' if len(text) > 100 else ''}")
+    def predict(self, text, verbose=False):
+        if verbose:
+            logging.info(f"Making prediction for text: {text[:100]}{'...' if len(text) > 100 else ''}")
         
         tfidf_vec = self.vectorize(text)
-        logging.info(f"Text vectorized into {len(tfidf_vec)} features")
+        if verbose:
+            logging.info(f"Text vectorized into {len(tfidf_vec)} features")
         
         scores = {}
         vocab_size = len(self.vocab)
         
         for label in self.class_word_tfidf:
-            logging.debug(f"Calculating probability for class: {label}")
+            if verbose:
+                logging.debug(f"Calculating probability for class: {label}")
             
             # Prior probability
             prior = self.doc_counts[label] / self.total_docs
             log_prob = math.log(prior)
-            logging.debug(f"  Prior probability: {prior:.4f} (log: {log_prob:.4f})")
+            if verbose:
+                logging.debug(f"  Prior probability: {prior:.4f} (log: {log_prob:.4f})")
             
             # Likelihood calculation
             total = self.class_totals[label] + vocab_size
@@ -154,11 +153,13 @@ class VectorNaiveBayesTFIDF:
                 log_prob += val * math.log(likelihood)
             
             scores[label] = log_prob
-            logging.debug(f"  Final log probability for {label}: {log_prob:.4f}")
+            if verbose:
+                logging.debug(f"  Final log probability for {label}: {log_prob:.4f}")
         
         predicted_class = max(scores, key=scores.get)
-        logging.info(f"Prediction scores: {dict(scores)}")
-        logging.info(f"PREDICTED CLASS: {predicted_class}")
+        if verbose:
+            logging.info(f"Prediction scores: {dict(scores)}")
+            logging.info(f"PREDICTED CLASS: {predicted_class}")
         return predicted_class
 
     # -------- Save & Load --------
@@ -309,32 +310,63 @@ def print_data_balance(dataset):
         logging.info(f"  {label}: {count} samples ({percentage:.1f}%)")
 
 def evaluate_model(model, test_data):
+    """
+    Evaluate model and show ONLY incorrect predictions.
+    Summary statistics are still shown at the end.
+    """
     logging.info("=" * 50)
-    logging.info("DETAILED MODEL EVALUATION")
+    logging.info("MODEL EVALUATION - SHOWING ONLY INCORRECT PREDICTIONS")
     logging.info("=" * 50)
     
     correct = 0
+    incorrect = 0
     total = len(test_data)
-    logging.info(f"Evaluating model on {total} test samples")
-    # Print detailed info for every test sample (no filtering)
+    class_correct = {}
+    class_total = {}
+    
+    logging.info(f"Evaluating model on {total} test samples\n")
+    
     for i, (text, true_label) in enumerate(test_data):
-        logging.info(f"\n--- Test Sample {i+1}/{total} ---")
-        pred = model.predict(text)
-        logging.info(f"Text: {text}")
-        logging.info(f"True: {true_label}, Predicted: {pred}")
+        # Use verbose=False to suppress per-prediction logging
+        pred = model.predict(text, verbose=False)
+        
+        # Track statistics
+        class_total[true_label] = class_total.get(true_label, 0) + 1
+        
         if pred == true_label:
             correct += 1
-            logging.info("✓ CORRECT")
+            class_correct[true_label] = class_correct.get(true_label, 0) + 1
         else:
-            logging.info("✗ INCORRECT")
+            incorrect += 1
+            # Only print incorrect predictions
+            print(f"\n❌ INCORRECT PREDICTION #{incorrect}")
+            print(f"Text: {text}")
+            print(f"True Label: {true_label}")
+            print(f"Predicted: {pred}")
+            print("-" * 60)
     
+    # Calculate overall accuracy
     accuracy = correct / total if total > 0 else 0
-    logging.info(f"\n" + "=" * 50)
-    logging.info(f"FINAL EVALUATION RESULTS")
-    logging.info(f"Overall Accuracy: {accuracy*100:.2f}% ({correct}/{total})")
-    logging.info("=" * 50)
-
-
+    
+    # Print summary
+    print("\n" + "=" * 50)
+    print("EVALUATION SUMMARY")
+    print("=" * 50)
+    print(f"Total Samples: {total}")
+    print(f"Correct Predictions: {correct} ({accuracy*100:.2f}%)")
+    print(f"Incorrect Predictions: {incorrect} ({(incorrect/total)*100:.2f}%)")
+    print("\nPer-Class Accuracy:")
+    
+    for label in sorted(class_total.keys()):
+        label_correct = class_correct.get(label, 0)
+        label_total = class_total[label]
+        label_accuracy = (label_correct / label_total) * 100
+        print(f"  {label.capitalize()}: {label_accuracy:.2f}% ({label_correct}/{label_total})")
+    
+    print("=" * 50)
+    
+    logging.info(f"Evaluation complete: {accuracy*100:.2f}% accuracy")
+    return accuracy
 
 
 # ---------------- Example Usage ----------------
@@ -401,7 +433,7 @@ if __name__ == "__main__":
                 logging.exception("Error during evaluation (continuing).")
 
         # Save the model
-        model_filename = f"{model_name}.pkl" if model_name.endswith('.pkl') else f"{model_name}.pkl"
+        model_filename = f"{model_name}.pkl" if not model_name.endswith('.pkl') else model_name
         try:
             model.save(os.path.join('models', model_filename))
         except Exception:
@@ -412,7 +444,6 @@ if __name__ == "__main__":
         return model
 
     # Run pipelines for both sentiment and priority datasets
-    # Note: parse_priority_file expects the file to define a `training_data` variable.
     todo_runs = [
         ("TrainSentiment.txt", parse_sentiment_file, "model_sentiment"),
         ("TrainPriority.txt", parse_priority_file, "model_priority"),
@@ -432,3 +463,6 @@ if __name__ == "__main__":
 
     logging.info("🎉 All pipelines complete!")
     logging.info("=" * 60)
+
+
+    

@@ -2,11 +2,56 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Analytics - Admin</title>
-  <link rel="stylesheet" href="./assets/style.css">
   <script src="https://kit.fontawesome.com/e7df210b8c.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+      min-height: 100vh;
+    }
+    
+    .navbar {
+      background-color: #1976d2;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .logo img {
+      height: 50px;
+    }
+    
+    .links {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      align-items: center;
+    }
+    
+    .links a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+    
+    .links a:hover, .links a.active {
+      background-color: rgba(255,255,255,0.2);
+    }
+    
     .admin-badge {
       background-color: #ff5722;
       color: white;
@@ -15,145 +60,336 @@
       font-size: 0.8em;
       margin-left: 8px;
     }
+    
+    .profile-dropdown {
+      position: relative;
+    }
+    
+    .profile-btn {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .profile-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 110%;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      min-width: 280px;
+      z-index: 1000;
+    }
+    
+    .profile-menu.show {
+      display: block;
+    }
+    
+    .profile-info {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #333;
+    }
+    
+    .profile-details {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+      color: #666;
+      font-size: 0.9em;
+    }
+    
+    .profile-details p {
+      margin: 8px 0;
+    }
+    
+    .logout-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #d32f2f;
+      color: white;
+      border: none;
+      border-radius: 0 0 8px 8px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    
+    .logout-btn:hover {
+      background-color: #b71c1c;
+    }
+    
+    .main-container {
+      padding: 30px;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    
+    .page-header {
+      margin-bottom: 30px;
+    }
+    
+    .page-header h1 {
+      font-size: 2em;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    
+    .page-header p {
+      color: #666;
+      font-size: 1.1em;
+    }
+    
     .analytics-container {
       background-color: white;
-      border-radius: 8px;
-      padding: 20px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-      margin-top: 20px;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
+    
     .analytics-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
     }
+    
     .filter-options {
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
     }
+    
     .filter-options select {
-      padding: 8px 12px;
+      padding: 10px 15px;
       border: 1px solid #ddd;
-      border-radius: 4px;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
     }
+    
     .filter-options button {
       background-color: #1976d2;
       color: white;
       border: none;
-      padding: 8px 15px;
-      border-radius: 4px;
+      padding: 10px 20px;
+      border-radius: 6px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1em;
     }
-    .charts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-bottom: 30px;
+    
+    .filter-options button:hover {
+      background-color: #1565c0;
     }
-    .chart-card {
-      background-color: #f9f9f9;
-      border-radius: 8px;
-      padding: 15px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-    }
-    .chart-title {
-      font-size: 1.1em;
-      font-weight: 500;
-      margin-bottom: 15px;
-      color: #333;
-    }
-    .chart-container {
-      position: relative;
-      height: 250px;
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
-      margin-bottom: 30px;
-    }
-    .stat-card {
-      background-color: #f9f9f9;
-      border-radius: 8px;
-      padding: 15px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-      text-align: center;
-    }
-    .stat-title {
-      font-size: 0.9em;
-      color: #666;
-      margin-bottom: 5px;
-    }
-    .stat-value {
-      font-size: 1.8em;
-      font-weight: 600;
-      color: #1976d2;
-    }
-    .stat-change {
-      font-size: 0.85em;
-      margin-top: 5px;
-    }
-    .positive-change {
-      color: #388e3c;
-    }
-    .negative-change {
-      color: #d32f2f;
-    }
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-    }
-    .data-table th, .data-table td {
-      padding: 12px 15px;
-      text-align: left;
-      border-bottom: 1px solid #ddd;
-    }
-    .data-table th {
-      background-color: #f5f5f5;
-      font-weight: bold;
-    }
-    .data-table tr:hover {
-      background-color: #f9f9f9;
-    }
+    
     .export-btn {
       background-color: #388e3c;
       color: white;
       border: none;
-      padding: 8px 15px;
-      border-radius: 4px;
+      padding: 10px 20px;
+      border-radius: 6px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 8px;
+      font-size: 1em;
     }
-    @media (max-width: 768px) {
+    
+    .export-btn:hover {
+      background-color: #2e7d32;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      padding: 25px;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .stat-card:nth-child(2) {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    
+    .stat-card:nth-child(3) {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+    
+    .stat-card:nth-child(4) {
+      background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+    
+    .stat-title {
+      font-size: 0.95em;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+    
+    .stat-value {
+      font-size: 2.5em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    
+    .stat-change {
+      font-size: 0.9em;
+      opacity: 0.95;
+    }
+    
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+    
+    .chart-card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border: 1px solid #e0e0e0;
+    }
+    
+    .chart-title {
+      font-size: 1.2em;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    
+    .chart-container {
+      position: relative;
+      height: 300px;
+    }
+    
+    .table-section {
+      margin-top: 40px;
+    }
+    
+    .table-section h3 {
+      font-size: 1.4em;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    
+    .data-table th, .data-table td {
+      padding: 15px 20px;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .data-table th {
+      background-color: #f5f5f5;
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .data-table tr:hover {
+      background-color: #fafafa;
+    }
+    
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .positive-change {
+      color: #4caf50;
+      font-weight: 500;
+    }
+    
+    .negative-change {
+      color: #f44336;
+      font-weight: 500;
+    }
+    
+    @media (max-width: 1200px) {
       .charts-grid {
         grid-template-columns: 1fr;
       }
+    }
+    
+    @media (max-width: 768px) {
+      .main-container {
+        padding: 20px;
+      }
+      
       .stats-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .analytics-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .filter-options {
+        flex-direction: column;
+      }
+      
+      .filter-options select,
+      .filter-options button {
+        width: 100%;
+      }
+      
+      .chart-container {
+        height: 250px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
-<body class="dashboard-bg">
-  <!-- Consistent Navbar for all pages -->
+<body>
+  <!-- Navbar -->
   <header class="navbar">
     <div class="logo">
-      <a href="index.html"><img src="./assets/img/logo.png" alt="Logo" height="70px"></a>
+      <a href="index.html"><img src="./assets/img/logo.png" alt="Logo" onerror="this.style.display='none'"></a>
     </div>
     <nav class="links">
-      <li><a href="admin-dashboard.html" class="nb">Dashboard</a></li>
-      <li><a href="manage-complaints.html" class="nb">Manage Complaints</a></li>
-      <li><a href="manage-users.html" class="nb">Manage Users</a></li>
-      <li><a href="analytics.html" class="nb active">Analytics</a></li>
+      <li><a href="admin-dashboard.html">Dashboard</a></li>
+      <li><a href="manage-complaints.html">Manage Complaints</a></li>
+      <li><a href="manage-users.html">Manage Users</a></li>
+      <li><a href="analytics.html" class="active">Analytics</a></li>
       <li>
         <div class="profile-dropdown">
           <button class="profile-btn" id="profileBtn">
             <i class="fa-solid fa-user-shield"></i>
-            <span id="profileName"></span>
+            <span id="profileName">Admin</span>
             <span class="admin-badge">Admin</span>
             <i class="fa-solid fa-caret-down"></i>
           </button>
@@ -161,13 +397,13 @@
             <div class="profile-info">
               <i class="fa-solid fa-user-shield"></i>
               <div>
-                <div><strong id="profileUsername">Username</strong> <span class="admin-badge">Admin</span></div>
-                <div id="profileEmail" style="font-size:0.95em;color:#666;"></div>
+                <div><strong id="profileUsername">Admin User</strong> <span class="admin-badge">Admin</span></div>
+                <div id="profileEmail" style="font-size:0.95em;color:#666;">admin@example.com</div>
               </div>
             </div>
             <div class="profile-details">
-              <p><i class="fa-solid fa-id-card"></i> Student ID: <span id="profileEmailDetail"></span></p>
-              <p><i class="fa-solid fa-calendar"></i> Joined: <span id="profileJoined"></span></p>
+              <p><i class="fa-solid fa-id-card"></i> Student ID: <span id="profileEmailDetail">ADMIN001</span></p>
+              <p><i class="fa-solid fa-calendar"></i> Joined: <span id="profileJoined">2023-01-01</span></p>
             </div>
             <button class="logout-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
           </div>
@@ -176,11 +412,15 @@
     </nav>
   </header>
   
-  <div class="dashboard-container">
-    <h1><i class="fa-solid fa-chart-line"></i> Analytics Dashboard</h1>
-    <p>View and analyze complaint data and system performance metrics.</p>
+  <!-- Main Content -->
+  <div class="main-container">
+    <div class="page-header">
+      <h1><i class="fa-solid fa-chart-line"></i> Analytics Dashboard</h1>
+      <p>View and analyze complaint data and system performance metrics.</p>
+    </div>
     
     <div class="analytics-container">
+      <!-- Filters and Export -->
       <div class="analytics-header">
         <div class="filter-options">
           <select id="timeRangeFilter">
@@ -209,22 +449,22 @@
         <div class="stat-card">
           <div class="stat-title">Total Complaints</div>
           <div class="stat-value">247</div>
-          <div class="stat-change positive-change"><i class="fa-solid fa-arrow-up"></i> 12% from last period</div>
+          <div class="stat-change"><i class="fa-solid fa-arrow-up"></i> 12% from last period</div>
         </div>
         <div class="stat-card">
           <div class="stat-title">Resolution Rate</div>
           <div class="stat-value">78%</div>
-          <div class="stat-change positive-change"><i class="fa-solid fa-arrow-up"></i> 5% from last period</div>
+          <div class="stat-change"><i class="fa-solid fa-arrow-up"></i> 5% from last period</div>
         </div>
         <div class="stat-card">
           <div class="stat-title">Avg. Resolution Time</div>
           <div class="stat-value">3.2 days</div>
-          <div class="stat-change positive-change"><i class="fa-solid fa-arrow-down"></i> 0.5 days from last period</div>
+          <div class="stat-change"><i class="fa-solid fa-arrow-down"></i> 0.5 days faster</div>
         </div>
         <div class="stat-card">
           <div class="stat-title">User Satisfaction</div>
           <div class="stat-value">4.2/5</div>
-          <div class="stat-change positive-change"><i class="fa-solid fa-arrow-up"></i> 0.3 from last period</div>
+          <div class="stat-change"><i class="fa-solid fa-arrow-up"></i> 0.3 from last period</div>
         </div>
       </div>
       
@@ -243,7 +483,7 @@
           </div>
         </div>
         <div class="chart-card">
-          <div class="chart-title">Complaints Trend</div>
+          <div class="chart-title">Complaints Trend (Monthly)</div>
           <div class="chart-container">
             <canvas id="trendChart"></canvas>
           </div>
@@ -257,74 +497,68 @@
       </div>
       
       <!-- Top Issues Table -->
-      <h3>Top Reported Issues</h3>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Issue</th>
-            <th>Department</th>
-            <th>Count</th>
-            <th>Avg. Resolution Time</th>
-            <th>Trend</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Wi-Fi Connectivity</td>
-            <td>IT Services</td>
-            <td>42</td>
-            <td>1.5 days</td>
-            <td><span class="positive-change"><i class="fa-solid fa-arrow-down"></i> Decreasing</span></td>
-          </tr>
-          <tr>
-            <td>Classroom Equipment</td>
-            <td>Facilities</td>
-            <td>38</td>
-            <td>2.3 days</td>
-            <td><span class="negative-change"><i class="fa-solid fa-arrow-up"></i> Increasing</span></td>
-          </tr>
-          <tr>
-            <td>Course Registration</td>
-            <td>Academic</td>
-            <td>35</td>
-            <td>4.1 days</td>
-            <td><span class="positive-change"><i class="fa-solid fa-arrow-down"></i> Decreasing</span></td>
-          </tr>
-          <tr>
-            <td>Library Resources</td>
-            <td>Library</td>
-            <td>29</td>
-            <td>2.8 days</td>
-            <td><span class="negative-change"><i class="fa-solid fa-equals"></i> Stable</span></td>
-          </tr>
-          <tr>
-            <td>Bathroom Facilities</td>
-            <td>Facilities</td>
-            <td>27</td>
-            <td>3.5 days</td>
-            <td><span class="negative-change"><i class="fa-solid fa-arrow-up"></i> Increasing</span></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-section">
+        <h3>Top Reported Issues</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Issue</th>
+              <th>Department</th>
+              <th>Count</th>
+              <th>Avg. Resolution Time</th>
+              <th>Trend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Wi-Fi Connectivity</td>
+              <td>IT Services</td>
+              <td>42</td>
+              <td>1.5 days</td>
+              <td><span class="positive-change"><i class="fa-solid fa-arrow-down"></i> Decreasing</span></td>
+            </tr>
+            <tr>
+              <td>Classroom Equipment</td>
+              <td>Facilities</td>
+              <td>38</td>
+              <td>2.3 days</td>
+              <td><span class="negative-change"><i class="fa-solid fa-arrow-up"></i> Increasing</span></td>
+            </tr>
+            <tr>
+              <td>Course Registration</td>
+              <td>Academic</td>
+              <td>35</td>
+              <td>4.1 days</td>
+              <td><span class="positive-change"><i class="fa-solid fa-arrow-down"></i> Decreasing</span></td>
+            </tr>
+            <tr>
+              <td>Library Resources</td>
+              <td>Library</td>
+              <td>29</td>
+              <td>2.8 days</td>
+              <td><span style="color:#666;"><i class="fa-solid fa-equals"></i> Stable</span></td>
+            </tr>
+            <tr>
+              <td>Bathroom Facilities</td>
+              <td>Facilities</td>
+              <td>27</td>
+              <td>3.5 days</td>
+              <td><span class="negative-change"><i class="fa-solid fa-arrow-up"></i> Increasing</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
   
   <script>
   // Check if user is logged in and is an admin
-  const userName = localStorage.getItem('userName');
-  const userStudentId = localStorage.getItem('userStudentId');
+  const userName = localStorage.getItem('userName') || 'Admin User';
+  const userStudentId = localStorage.getItem('userStudentId') || 'ADMIN001';
   const userRole = localStorage.getItem('userRole');
-  
-  // Redirect to login page if not logged in or not an admin
-  if (!userName || !userStudentId) {
-    window.location.href = "login.html";
-  } else if (userRole !== 'admin') {
-    window.location.href = "dashboard.html";
-  }
-  
-  // Set user info from localStorage
   const userJoined = localStorage.getItem('userJoined') || '2023-01-01';
 
+  // Set user info
   document.getElementById('profileName').innerText = userName;
   document.getElementById('profileUsername').innerText = userName;
   document.getElementById('profileEmail').innerText = userStudentId;
@@ -346,10 +580,7 @@
   
   // Logout functionality
   document.getElementById('logoutBtn').onclick = function() {
-    localStorage.removeItem('userName');
-    localStorage.removeItem('userStudentId');
-    localStorage.removeItem('userRole');
-    localStorage.removeItem('userJoined');
+    localStorage.clear();
     window.location.href = "index.html";
   };
   
@@ -357,7 +588,7 @@
   function initCharts() {
     // Department Chart (Pie)
     const departmentCtx = document.getElementById('departmentChart').getContext('2d');
-    const departmentChart = new Chart(departmentCtx, {
+    new Chart(departmentCtx, {
       type: 'pie',
       data: {
         labels: ['Academic', 'Administrative', 'Facilities', 'IT Services', 'Library', 'Other'],
@@ -366,7 +597,8 @@
           backgroundColor: [
             '#4CAF50', '#2196F3', '#FFC107', '#9C27B0', '#FF5722', '#607D8B'
           ],
-          borderWidth: 1
+          borderWidth: 2,
+          borderColor: '#fff'
         }]
       },
       options: {
@@ -375,6 +607,13 @@
         plugins: {
           legend: {
             position: 'right',
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return context.label + ': ' + context.parsed + ' complaints';
+              }
+            }
           }
         }
       }
@@ -382,7 +621,7 @@
     
     // Status Chart (Doughnut)
     const statusCtx = document.getElementById('statusChart').getContext('2d');
-    const statusChart = new Chart(statusCtx, {
+    new Chart(statusCtx, {
       type: 'doughnut',
       data: {
         labels: ['Open', 'In Progress', 'Resolved', 'Closed'],
@@ -391,7 +630,8 @@
           backgroundColor: [
             '#F44336', '#FFC107', '#4CAF50', '#607D8B'
           ],
-          borderWidth: 1
+          borderWidth: 2,
+          borderColor: '#fff'
         }]
       },
       options: {
@@ -407,7 +647,7 @@
     
     // Trend Chart (Line)
     const trendCtx = document.getElementById('trendChart').getContext('2d');
-    const trendChart = new Chart(trendCtx, {
+    new Chart(trendCtx, {
       type: 'line',
       data: {
         labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -416,8 +656,9 @@
           data: [12, 19, 15, 17, 22, 25, 32, 30, 28, 26, 20, 18],
           borderColor: '#1976d2',
           backgroundColor: 'rgba(25, 118, 210, 0.1)',
-          tension: 0.3,
-          fill: true
+          tension: 0.4,
+          fill: true,
+          borderWidth: 3
         }]
       },
       options: {
@@ -425,7 +666,16 @@
         maintainAspectRatio: false,
         scales: {
           y: {
-            beginAtZero: true
+            beginAtZero: true,
+            ticks: {
+              stepSize: 5
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top'
           }
         }
       }
@@ -433,7 +683,7 @@
     
     // Resolution Time Chart (Bar)
     const resolutionTimeCtx = document.getElementById('resolutionTimeChart').getContext('2d');
-    const resolutionTimeChart = new Chart(resolutionTimeCtx, {
+    new Chart(resolutionTimeCtx, {
       type: 'bar',
       data: {
         labels: ['Academic', 'Administrative', 'Facilities', 'IT Services', 'Library', 'Other'],
@@ -443,7 +693,8 @@
           backgroundColor: [
             '#4CAF50', '#2196F3', '#FFC107', '#9C27B0', '#FF5722', '#607D8B'
           ],
-          borderWidth: 1
+          borderWidth: 0,
+          borderRadius: 6
         }]
       },
       options: {
@@ -456,6 +707,12 @@
               display: true,
               text: 'Days'
             }
+          }
+        },
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top'
           }
         }
       }
@@ -470,20 +727,171 @@
     const timeRange = document.getElementById('timeRangeFilter').value;
     const department = document.getElementById('departmentFilter').value;
     
-    // In a real application, this would fetch new data based on filters
-    alert(`Filters applied: Time Range = ${timeRange}, Department = ${department}`);
-    
-    // For demo purposes, we'll just reinitialize the charts
-    initCharts();
+    alert(`Filters applied!\nTime Range: ${timeRange}\nDepartment: ${department}`);
   });
   
   // Export data button
-  document.getElementById('exportData').addEventListener('click', function() {
-    const timeRange = document.getElementById('timeRangeFilter').value;
-    const department = document.getElementById('departmentFilter').value;
+// Function to export data to CSV
+document.getElementById('exportData').addEventListener('click', async function() {
+  const timeRange = document.getElementById('timeRangeFilter').value;
+  const department = document.getElementById('departmentFilter').value;
+  
+  try {
+    // Show loading state
+    this.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Exporting...';
+    this.disabled = true;
     
-    // In a real application, this would generate and download a report
-    alert(`Exporting data for: Time Range = ${timeRange}, Department = ${department}`);
+    // Fetch complaints data from API
+    const response = await fetch('http://localhost:3000/api/complaints?role=admin');
+    if (!response.ok) {
+      throw new Error('Failed to fetch complaints data');
+    }
+    
+    const data = await response.json();
+    let complaints = data.complaints || [];
+    
+    // Filter by time range
+    const now = new Date();
+    if (timeRange !== 'all') {
+      complaints = complaints.filter(complaint => {
+        const complaintDate = new Date(complaint.createdAt || complaint.date);
+        const daysDiff = Math.floor((now - complaintDate) / (1000 * 60 * 60 * 24));
+        
+        switch(timeRange) {
+          case '7days':
+            return daysDiff <= 7;
+          case '30days':
+            return daysDiff <= 30;
+          case '90days':
+            return daysDiff <= 90;
+          default:
+            return true;
+        }
+      });
+    }
+    
+    // Filter by department if specified
+    if (department && department !== 'all') {
+      complaints = complaints.filter(complaint => 
+        complaint.department === department || 
+        complaint.category === department
+      );
+    }
+    
+    // Generate CSV content
+    const csvContent = generateCSV(complaints);
+    
+    // Create and download the CSV file
+    downloadCSV(csvContent, `complaints_export_${new Date().toISOString().split('T')[0]}.csv`);
+    
+    // Show success message
+    alert(`Successfully exported ${complaints.length} complaints to CSV!`);
+    
+  } catch (error) {
+    console.error('Export error:', error);
+    alert('Failed to export data. Please try again.');
+  } finally {
+    // Restore button state
+    this.innerHTML = '<i class="fa-solid fa-download"></i> Export Data';
+    this.disabled = false;
+  }
+});
+
+// Function to generate CSV from complaints data
+function generateCSV(complaints) {
+  // Define CSV headers
+  const headers = [
+    'ID',
+    'Student ID',
+    'Student Name',
+    'Title',
+    'Description',
+    'Category/Department',
+    'Priority',
+    'Status',
+    'Sentiment',
+    'Created Date',
+    'Last Updated',
+    'Admin Response'
+  ];
+  
+  // Create CSV header row
+  let csv = headers.join(',') + '\n';
+  
+  // Add data rows
+  complaints.forEach(complaint => {
+    const row = [
+      complaint.id || '',
+      complaint.studentId || complaint.userStudentId || '',
+      complaint.studentName || complaint.userName || '',
+      escapeCSVField(complaint.title || ''),
+      escapeCSVField(complaint.description || ''),
+      complaint.category || complaint.department || '',
+      complaint.priority || '',
+      complaint.status || '',
+      complaint.sentiment || '',
+      formatDate(complaint.createdAt || complaint.date),
+      formatDate(complaint.updatedAt || complaint.lastUpdated),
+      escapeCSVField(complaint.adminResponse || complaint.response || '')
+    ];
+    
+    csv += row.join(',') + '\n';
+  });
+  
+  return csv;
+}
+
+// Function to escape CSV fields (handle commas, quotes, newlines)
+function escapeCSVField(field) {
+  if (field == null) return '';
+  
+  // Convert to string
+  field = String(field);
+  
+  // If field contains comma, quote, or newline, wrap in quotes and escape quotes
+  if (field.includes(',') || field.includes('"') || field.includes('\n')) {
+    field = '"' + field.replace(/"/g, '""') + '"';
+  }
+  
+  return field;
+}
+
+// Function to format date for CSV
+function formatDate(dateString) {
+  if (!dateString) return '';
+  
+  try {
+    const date = new Date(dateString);
+    return date.toISOString().replace('T', ' ').substring(0, 19);
+  } catch (error) {
+    return dateString;
+  }
+}
+
+// Function to download CSV file
+function downloadCSV(csvContent, filename) {
+  // Create a Blob from the CSV content
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  
+  // Create a temporary download link
+  const link = document.createElement('a');
+  
+  // Create object URL for the blob
+  const url = URL.createObjectURL(blob);
+  
+  // Set link attributes
+  link.setAttribute('href', url);
+  link.setAttribute('download', filename);
+  link.style.visibility = 'hidden';
+  
+  // Add link to document, click it, and remove it
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  
+  // Clean up the object URL
+  URL.revokeObjectURL(url);
+
   });
 </script>
 </body>

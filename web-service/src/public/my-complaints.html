@@ -5,166 +5,6 @@
   <title>My Complaints</title>
   <link rel="stylesheet" href="./assets/style.css">
   <script src="https://kit.fontawesome.com/e7df210b8c.js" crossorigin="anonymous"></script>
-  <style>
-    .complaints-container {
-      background-color: white;
-      padding: 20px;
-      margin-top: 20px;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-      overflow-x: auto; /* Add horizontal scroll for small screens */
-    }
-    .complaints-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-    .complaints-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed; /* Fixed table layout for better control */
-    }
-    .complaints-table th, .complaints-table td {
-      padding: 12px 15px;
-      text-align: left;
-      border-bottom: 1px solid #ddd;
-      word-wrap: break-word; /* Allow text to wrap */
-    }
-    /* Set specific widths for columns */
-    .complaints-table th:nth-child(1), .complaints-table td:nth-child(1) { width: 8%; } /* ID */
-    .complaints-table th:nth-child(2), .complaints-table td:nth-child(2) { width: 30%; } /* Subject */
-    .complaints-table th:nth-child(3), .complaints-table td:nth-child(3) { width: 15%; } /* Category */
-    .complaints-table th:nth-child(4), .complaints-table td:nth-child(4) { width: 15%; } /* Date */
-    .complaints-table th:nth-child(5), .complaints-table td:nth-child(5) { width: 15%; } /* Status */
-    .complaints-table th:nth-child(6), .complaints-table td:nth-child(6) { width: 17%; } /* Actions */
-    .complaints-table th {
-      background-color: #f5f5f5;
-      font-weight: bold;
-    }
-    .complaints-table tr:hover {
-      background-color: #f9f9f9;
-    }
-    .status-badge {
-      padding: 5px 10px;
-      border-radius: 12px;
-      font-size: 0.85em;
-      font-weight: 500;
-      display: inline-block; /* Ensure badge is always visible */
-      min-width: 80px; /* Minimum width for better visibility */
-      text-align: center; /* Center text in badge */
-    }
-    .status-pending {
-      background-color: #ffecb3;
-      color: #ff8f00;
-    }
-    .status-processing {
-      background-color: #e3f2fd;
-      color: #1976d2;
-    }
-    .status-resolved {
-      background-color: #e8f5e9;
-      color: #388e3c;
-    }
-    .status-rejected {
-      background-color: #ffebee;
-      color: #d32f2f;
-    }
-    .action-buttons {
-      display: flex;
-      gap: 5px;
-      flex-wrap: nowrap; /* Prevent buttons from wrapping */
-      justify-content: space-around; /* Distribute space evenly */
-    }
-    .action-buttons button {
-      border: none;
-      background-color: #f0f8ff; /* Light background for better visibility */
-      color: #1976d2;
-      cursor: pointer;
-      padding: 8px;
-      border-radius: 4px;
-      min-width: 32px; /* Minimum width for better clickability */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .action-buttons button:hover {
-      background-color: #e3f2fd;
-    }
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: #666;
-    }
-    .empty-state i {
-      font-size: 3em;
-      color: #ddd;
-      margin-bottom: 15px;
-    }
-    .empty-state p {
-      margin: 10px 0;
-    }
-    .empty-state .submit-btn {
-      display: inline-block;
-      margin-top: 15px;
-    }
-    /* Modal styles */
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 1000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0,0,0,0.5);
-    }
-    .modal-content {
-      background-color: white;
-      margin: 10% auto;
-      padding: 20px;
-      border-radius: 8px;
-      width: 60%;
-      max-width: 600px;
-      max-height: 80vh;
-      overflow-y: auto;
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
-    }
-    .modal-header h2 {
-      margin: 0;
-    }
-    .close-btn {
-      font-size: 1.5em;
-      cursor: pointer;
-    }
-    .complaint-details {
-      margin-top: 20px;
-    }
-    .detail-row {
-      display: flex;
-      margin-bottom: 10px;
-      border-bottom: 1px solid #f0f0f0;
-      padding-bottom: 10px;
-    }
-    .detail-label {
-      font-weight: bold;
-      width: 120px;
-      color: #555;
-    }
-    .detail-value {
-      flex: 1;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-    .detail-value.status {
-      font-weight: 500;
-    }
-  </style>
 </head>
 <body class="dashboard-bg">
   <!-- Consistent Navbar for all pages -->
@@ -396,21 +236,23 @@
           timelineContainer.appendChild(initialLi);
           
           // Add status updates to timeline if available
-          if (complaint.status_history && complaint.status_history.length > 0) {
-            // Sort by timestamp in descending order (newest first)
-            const sortedHistory = [...complaint.status_history].sort((a, b) => 
-              new Date(b.timestamp) - new Date(a.timestamp)
-            );
-            
-            sortedHistory.forEach(update => {
-              const li = document.createElement('li');
-              li.innerHTML = `
-                <div class="timeline-date">${formatDate(update.timestamp)}</div>
-                <div class="timeline-status">${update.status}</div>
-                <div class="timeline-note">${update.note || 'Status updated'}</div>
-              `;
-              timelineContainer.appendChild(li);
-            });
+if (complaint.status_history && complaint.status_history.length > 0) {
+  // Sort by timestamp in ascending order (oldest first)
+  const sortedHistory = [...complaint.status_history].sort((a, b) => 
+    new Date(a.timestamp) - new Date(b.timestamp)
+  );
+  
+  sortedHistory.forEach(update => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <div class="timeline-date">${formatDate(update.timestamp)}</div>
+      <div class="timeline-status">${update.status}</div>
+      <div class="timeline-note">${update.note || 'Status updated'}</div>
+    `;
+    timelineContainer.appendChild(li);
+  });
+
+           
           }
           
           // Show the modal

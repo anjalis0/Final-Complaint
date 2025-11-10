@@ -443,7 +443,7 @@
         }
       } catch (fetchError) {
         console.error('Fetch error:', fetchError);
-        throw new Error('Failed to connect to the server. Please make sure the server is running.');
+        throw new Error('Complaint not found or you do not have permission to view it.');
       }
       
       const data = await response.json();

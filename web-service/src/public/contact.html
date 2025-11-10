@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Smart Complaint Management System</title>
+    <link rel="stylesheet" href="./assets/style.css">
+    <script src="https://kit.fontawesome.com/e7df210b8c.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+   <header class="navbar">
+    <div class="logo">
+      <a href="index.html"><img src="./assets/img/logo.png" alt="Logo" height="100px"></a>
+    </div>
+     <nav class="links">
+            <li><a href="about.html" class="nb">About</a></li>
+            <li><a href="features.html" class="nb">Features</a></li>
+            <li><a href="how.html" class="nb">How It Works</a></li>
+            <li><a href="contact.html" class="nb">Contact</a></li>
+        </nav>
+        
+    <button class="login" onclick="window.location.href='login.html'">Log in</button>
+  </header>
+
+    <!-- Contact Section -->
+    <div class="features" id="contact-section">
+        <h4>We'd love to hear from you</h4>
+        <h2>Contact Us</h2>
+
+        <div class="auth-container">
+            <form action="#" method="post">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <input type="text" name="subject" placeholder="Subject" required>
+                <textarea name="message" placeholder="Your Message" rows="5" required
+                    style="width: 100%; padding: 13px 15px; margin: 13px 0; border: 1.5px solid #bdbdbd; border-radius: 9px; font-size: 1.08rem; background: #f7fafc;"></textarea>
+                <button type="submit" class="submit-complaint">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Details -->
+    <div class="why" id="contact-info">
+        <h1>Contact Information</h1>
+        <div class="join">
+            <div class="ttt">
+                <h3>Get in Touch</h3>
+                <ul>
+                    <li><i class="fa-solid fa-envelope"></i> support@smartcomplaints.com</li>
+                    <li><i class="fa-solid fa-phone"></i> +977-123456789</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Kathmandu, Nepal</li>
+                </ul>
+            </div>
+            <img src="./assets/img/contact.png" alt="Contact Image" height="400px">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="ftr">
+            <ul>
+                <li><a href="#">Submit Complaint</a></li>
+                <li><a href="#">Track Complaint</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Admin Panel</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+            <div class="contacts">
+                <h3 class="footer-title">Connect with us</h3>
+                <p><i class="fa-solid fa-envelope"></i> : support@smartcomplaints.com</p>
+                <p><i class="fa-solid fa-phone"></i> : +977-123456789</p>
+                <span>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

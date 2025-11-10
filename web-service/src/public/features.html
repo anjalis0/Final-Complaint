@@ -2,18 +2,95 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Our Features</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - Smart Complaint Management System</title>
     <link rel="stylesheet" href="./assets/style.css">
+    <script src="https://kit.fontawesome.com/e7df210b8c.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <h2>Our Features</h2>
-    <ul>
-        <li>Quick complaint registration</li>
-        <li>Multi-level access control</li>
-        <li>Automated reminders and deadlines</li>
-        <li>Real-time tracking</li>
-        <li>Secure & Confidential</li>
-    </ul>
-    <a href="index.html">Back to Home</a>
+
+    <!-- Navbar -->
+    <header class="navbar">
+    <div class="logo">
+      <a href="index.html"><img src="./assets/img/logo.png" alt="Logo" height="100px"></a>
+    </div>
+     <nav class="links">
+            <li><a href="about.html" class="nb">About</a></li>
+            <li><a href="features.html" class="nb">Features</a></li>
+            <li><a href="how.html" class="nb">How It Works</a></li>
+            <li><a href="contact.html" class="nb">Contact</a></li>
+        </nav>
+        
+    <button class="login" onclick="window.location.href='login.html'">Log in</button>
+  </header>
+
+    <!-- Features Section -->
+    <div class="features" id="features">
+        <h4>What We Offer</h4>
+        <h2>Our Key Features</h2>
+        <div class="features-grid">
+            <div class="fg">
+                <i class="fa-solid fa-bullhorn"></i>
+                <h3>Easy Complaint Filing</h3>
+                <p>Submit your complaints quickly with essential details and attachments for clarity.</p>
+            </div>
+            <div class="fg">
+                <i class="fa-solid fa-clock"></i>
+                <h3>Real-time Tracking</h3>
+                <p>Monitor the progress of your complaint through instant status updates and notifications.</p>
+            </div>
+            <div class="fg">
+                <i class="fa-solid fa-lock"></i>
+                <h3>Secure & Confidential</h3>
+                <p>We prioritize your privacy. All complaint information is handled securely and confidentially.</p>
+            </div>
+            <div class="fg">
+                <i class="fa-solid fa-diagram-project"></i>
+                <h3>Role-Based Access</h3>
+                <p>Different dashboards and controls for students, staff, and administrators to ensure smooth operation.</p>
+            </div>
+            <div class="fg">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Performance Analytics</h3>
+                <p>Admins can access insightful reports to monitor complaint resolution trends and system performance.</p>
+            </div>
+            <div class="fg">
+                <i class="fa-solid fa-bell"></i>
+                <h3>Automated Reminders</h3>
+                <p>Get automated notifications to prevent delays and ensure timely resolutions.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="cards">
+        <h1>Start Using Our System Today</h1>
+        <button class="login" onclick="window.location.href='signup.html'">Get Started</button>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="ftr">
+            <ul>
+                <li><a href="#">Submit Complaint</a></li>
+                <li><a href="#">Track Complaint</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Admin Panel</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+            <div class="contacts">
+                <h3 class="footer-title">Connect with us</h3>
+                <p><i class="fa-solid fa-envelope"></i> : support@smartcomplaints.com</p>
+                <p><i class="fa-solid fa-phone"></i> : +977-123456789</p>
+                <span>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
 </body>
 </html>
