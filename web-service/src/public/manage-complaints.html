@@ -5,222 +5,7 @@
   <title>Manage Complaints - Admin</title>
   <link rel="stylesheet" href="./assets/style.css">
   <script src="https://kit.fontawesome.com/e7df210b8c.js" crossorigin="anonymous"></script>
-  <style>
-    .admin-badge {
-      background-color: #ff5722;
-      color: white;
-      padding: 3px 8px;
-      border-radius: 12px;
-      font-size: 0.8em;
-      margin-left: 8px;
-    }
-    .complaints-container {
-      background-color: white;
-      padding: 20px;
-      margin-top: 20px;
-      overflow-x: auto; /* Add horizontal scroll for small screens */
-      height: calc(100vh - 180px); /* Full page height minus header and margins */
-    }
-    .complaints-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-    .search-filter {
-      display: flex;
-      gap: 10px;
-    }
-    .search-filter input, .search-filter select {
-      padding: 8px 12px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-    }
-    .search-filter button {
-      background-color: #1976d2;
-      color: white;
-      border: none;
-      padding: 8px 15px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .complaints-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed; /* Fixed table layout for better control */
-    }
-    .complaints-table th, .complaints-table td {
-      padding: 12px 15px;
-      text-align: left;
-      border-bottom: 1px solid #ddd;
-      word-wrap: break-word; /* Allow text to wrap */
-    }
-    /* Set specific widths for columns */
-    .complaints-table th:nth-child(1), .complaints-table td:nth-child(1) { width: 6%; } /* ID */
-    .complaints-table th:nth-child(2), .complaints-table td:nth-child(2) { width: 22%; } /* Subject */
-    .complaints-table th:nth-child(3), .complaints-table td:nth-child(3) { width: 18%; } /* Student */
-    .complaints-table th:nth-child(4), .complaints-table td:nth-child(4) { width: 10%; } /* Date */
-    .complaints-table th:nth-child(5), .complaints-table td:nth-child(5) { width: 10%; } /* Priority */
-    .complaints-table th:nth-child(6), .complaints-table td:nth-child(6) { width: 12%; } /* Status */
-    .complaints-table th:nth-child(7), .complaints-table td:nth-child(7) { width: 12%; } /* Actions */
-    .complaints-table th {
-      background-color: #f5f5f5;
-      font-weight: bold;
-    }
-    .complaints-table tr:hover {
-      background-color: #f9f9f9;
-    }
-    .status-badge {
-      padding: 5px 10px;
-      border-radius: 12px;
-      font-size: 0.85em;
-      font-weight: 500;
-      display: inline-block; /* Ensure badge is always visible */
-      min-width: 80px; /* Minimum width for better visibility */
-      text-align: center; /* Center text in badge */
-    }
-    .status-pending {
-      background-color: #ffecb3;
-      color: #ff8f00;
-    }
-    .status-processing {
-      background-color: #e3f2fd;
-      color: #1976d2;
-    }
-    .status-resolved {
-      background-color: #e8f5e9;
-      color: #388e3c;
-    }
-    .status-rejected {
-      background-color: #ffebee;
-      color: #d32f2f;
-    }
-    .priority-badge {
-      padding: 5px 10px;
-      border-radius: 12px;
-      font-size: 0.85em;
-      font-weight: 500;
-      display: inline-block;
-      min-width: 80px;
-      text-align: center;
-    }
-    .priority-high {
-      background-color: #ffebee;
-      color: #d32f2f;
-    }
-    .priority-medium {
-      background-color: #fff8e1;
-      color: #ff8f00;
-    }
-    .priority-low {
-      background-color: #e8f5e9;
-      color: #388e3c;
-    }
-    .action-buttons {
-      display: flex;
-      gap: 5px;
-      flex-wrap: nowrap; /* Prevent buttons from wrapping */
-      justify-content: space-around; /* Distribute space evenly */
-    }
-    .action-buttons button {
-      border: none;
-      background-color: #f0f8ff; /* Light background for better visibility */
-      color: #1976d2;
-      cursor: pointer;
-      padding: 8px;
-      border-radius: 4px;
-      min-width: 32px; /* Minimum width for better clickability */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .action-buttons button:hover {
-      background-color: #e3f2fd;
-    }
-    .pagination {
-      display: flex;
-      justify-content: center;
-      margin-top: 20px;
-      gap: 5px;
-    }
-    .pagination button {
-      border: 1px solid #ddd;
-      background-color: white;
-      padding: 8px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .pagination button.active {
-      background-color: #1976d2;
-      color: white;
-      border-color: #1976d2;
-    }
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 1000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0,0,0,0.5);
-    }
-    .modal-content {
-      background-color: white;
-      margin: 10% auto;
-      padding: 20px;
-      border-radius: 8px;
-      width: 60%;
-      max-width: 600px;
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
-    }
-    .modal-header h2 {
-      margin: 0;
-    }
-    .close-btn {
-      font-size: 1.5em;
-      cursor: pointer;
-    }
-    .form-group {
-      margin-bottom: 15px;
-    }
-    .form-group label {
-      display: block;
-      margin-bottom: 5px;
-      font-weight: 500;
-    }
-    .form-group select, .form-group textarea {
-      width: 100%;
-      padding: 8px 12px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-    }
-    .form-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .form-actions button {
-      padding: 8px 15px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .cancel-btn {
-      background-color: #f5f5f5;
-      border: 1px solid #ddd;
-    }
-    .save-btn {
-      background-color: #1976d2;
-      color: white;
-      border: none;
-    }
-  </style>
+ 
 </head>
 <body class="dashboard-bg">
   <!-- Consistent Navbar for all pages -->
@@ -1043,27 +828,27 @@
     `;
     timelineList.appendChild(initialLi);
     
-    // Add status updates to timeline if available
-    if (complaint.status_history && complaint.status_history.length > 0) {
-      // Sort by timestamp in descending order (newest first)
-      const sortedHistory = [...complaint.status_history].sort((a, b) => 
-        new Date(b.timestamp) - new Date(a.timestamp)
-      );
-      
-      sortedHistory.forEach(update => {
-        const li = document.createElement('li');
-        const updateDate = new Date(update.timestamp);
-        const formattedUpdateDate = updateDate.toLocaleDateString() + ' ' + updateDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-        
-        li.innerHTML = `
-          <div class="timeline-date">${formattedUpdateDate}</div>
-          <div class="timeline-status">${update.status.charAt(0).toUpperCase() + update.status.slice(1)}</div>
-          <div class="timeline-note">${update.note || 'Status updated'}</div>
-        `;
-        timelineList.appendChild(li);
-      });
+   // Add status updates to timeline if available
+if (complaint.status_history && complaint.status_history.length > 0) {
+  // Sort by timestamp in ascending order (oldest first)
+  const sortedHistory = [...complaint.status_history].sort((a, b) => 
+    new Date(a.timestamp) - new Date(b.timestamp)
+  );
+  
+  sortedHistory.forEach(update => {
+    const li = document.createElement('li');
+    const updateDate = new Date(update.timestamp);
+    const formattedUpdateDate = updateDate.toLocaleDateString() + ' ' + updateDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    
+    li.innerHTML = `
+      <div class="timeline-date">${formattedUpdateDate}</div>
+      <div class="timeline-status">${update.status.charAt(0).toUpperCase() + update.status.slice(1)}</div>
+      <div class="timeline-note">${update.note || 'Status updated'}</div>
+    `;
+    timelineList.appendChild(li);
+  });
+}
     }
-  }
   
   // Set up tabs functionality
   function setupTabs() {
@@ -1232,8 +1017,82 @@
   }
   
   // Export functionality (placeholder)
+  // Export functionality - Export complaints to CSV
   document.getElementById('exportBtn').addEventListener('click', function() {
-    alert('Export functionality would generate a CSV or PDF file with the current filtered complaints.');
+    if (complaints.length === 0) {
+      alert('No complaints to export.');
+      return;
+    }
+    
+    // Get the currently filtered/displayed complaints
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const statusFilter = document.getElementById('statusFilter').value;
+    
+    let filteredComplaints = complaints;
+    
+    // Apply same filters as the search
+    if (searchTerm) {
+      filteredComplaints = filteredComplaints.filter(complaint => 
+        (complaint.title && complaint.title.toLowerCase().includes(searchTerm)) ||
+        (complaint.user_name && complaint.user_name.toLowerCase().includes(searchTerm)) ||
+        (complaint.student_id && complaint.student_id.toLowerCase().includes(searchTerm)) ||
+        (complaint.description && complaint.description.toLowerCase().includes(searchTerm)) ||
+        (complaint.id && complaint.id.toString().includes(searchTerm))
+      );
+    }
+    
+    if (statusFilter !== 'all') {
+      filteredComplaints = filteredComplaints.filter(complaint => 
+        complaint.status === statusFilter
+      );
+    }
+    
+    // Create CSV header
+    const headers = ['ID', 'Title', 'Category', 'Student Name', 'Student ID', 'Status', 'Priority', 'Sentiment', 'Description', 'Submitted Date', 'Last Updated', 'Admin Notes'];
+    
+    // Create CSV rows
+    const rows = filteredComplaints.map(complaint => {
+      const submittedDate = new Date(complaint.created_at).toLocaleString();
+      const updatedDate = complaint.updated_at ? new Date(complaint.updated_at).toLocaleString() : 'N/A';
+      
+      return [
+        complaint.id,
+        `"${(complaint.title || '').replace(/"/g, '""')}"`, // Escape quotes
+        `"${(complaint.category || 'Not specified').replace(/"/g, '""')}"`,
+        `"${(complaint.user_name || '').replace(/"/g, '""')}"`,
+        complaint.student_id || '',
+        complaint.status || 'pending',
+        complaint.priority || 'medium',
+        complaint.sentiment || 'Not analyzed',
+        `"${(complaint.description || '').replace(/"/g, '""').replace(/\n/g, ' ')}"`, // Escape quotes and newlines
+        submittedDate,
+        updatedDate,
+        `"${(complaint.admin_notes || '').replace(/"/g, '""').replace(/\n/g, ' ')}"`
+      ].join(',');
+    });
+    
+    // Combine header and rows
+    const csvContent = [headers.join(','), ...rows].join('\n');
+    
+    // Create a blob and download link
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    
+    // Generate filename with current date
+    const currentDate = new Date().toISOString().split('T')[0];
+    const filename = `complaints_export_${currentDate}.csv`;
+    
+    link.setAttribute('href', url);
+    link.setAttribute('download', filename);
+    link.style.visibility = 'hidden';
+    
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    // Show success message
+    alert(`Exported ${filteredComplaints.length} complaint(s) to ${filename}`);
   });
   
   // Function to update pagination display

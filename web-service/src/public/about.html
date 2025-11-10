@@ -1,70 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us - Smart Complaint Management System</title>
-  <link rel="stylesheet" href="./assets/style.css">
-  <script src="https://kit.fontawesome.com/e7df210b8c.js" crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Smart Complaint Management System</title>
+    <link rel="stylesheet" href="./assets/style.css">
+    <script src="https://kit.fontawesome.com/e7df210b8c.js" crossorigin="anonymous"></script>
 </head>
 <body>
-  <header class="navbar">
+
+      <header class="navbar">
     <div class="logo">
       <a href="index.html"><img src="./assets/img/logo.png" alt="Logo" height="100px"></a>
     </div>
      <nav class="links">
             <li><a href="about.html" class="nb">About</a></li>
             <li><a href="features.html" class="nb">Features</a></li>
-            <li><a href="#how" class="nb">How It Works</a></li>
-            <li><a href="#contact" class="nb">Contact</a></li>
+            <li><a href="how.html" class="nb">How It Works</a></li>
+            <li><a href="contact.html" class="nb">Contact</a></li>
         </nav>
         
     <button class="login" onclick="window.location.href='login.html'">Log in</button>
   </header>
 
-  <section class="why" id="mission">
-    <h1>Our Mission</h1>
-    <div class="join">
-      <div class="ttt">
-        <h3>Making Complaints Matter</h3>
-        <p>
-          We believe in a future where student concerns are addressed promptly, respectfully, and transparently.
-          Our system ensures a smoother, smarter complaint process using technology that works for both students and administrators.
-        </p>
+    <section class="about-section">
+        <h1>About Us</h1>
+        <p>Welcome to the Smart Complaint Management System — a platform built to empower students by providing a seamless, transparent, and secure way to report, track, and resolve their issues.</p>
+    </section>
+
+    <section class="mission-vision">
+        <div class="mv">
+            <h2>Our Mission</h2>
+            <p>To simplify the complaint handling process and ensure every student voice is heard and acted upon in a timely, efficient manner.</p>
+        </div>
+        <div class="mv">
+            <h2>Our Vision</h2>
+            <p>To become the most trusted and reliable complaint management system that sets the standard for fairness, speed, and accountability across educational institutions.</p>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <h2>Meet Our Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="./assets/img/anjali.jpg" alt="Team Member" height="200px">
+                <h3>Anjali Sharma</h3>
+                <p>Backend and ML integration</p>
+            </div>
+            <div class="team-member">
+                <img src="./assets/img/priya.png" alt="Team Member" height="200px">
+                <h3>Priya Shrestha</h3>
+                <p> Developer</p>
+            </div>
+            <div class="team-member">
+                <img src="./assets/img/sudha.jpg" alt="Team Member" height="200px">
+                <h3>Sudha Panthi</h3>
+                <p>Frontend & UI/UX </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="values">
+        <h2>What Makes Us Unique</h2>
         <ul>
-          <li>Transparency and trust in every step</li>
-          <li>Data-driven analysis and improvement</li>
-          <li>Building stronger student-institution relationships</li>
+            <li><i class="fa-solid fa-check"></i> Student-centric approach</li>
+            <li><i class="fa-solid fa-check"></i> Commitment to data privacy</li>
+            <li><i class="fa-solid fa-check"></i> Real-time updates and tracking</li>
+            <li><i class="fa-solid fa-check"></i> Easy-to-use interface</li>
         </ul>
-      </div>
-      <img src="./assets/images/mission.jpg" alt="mission" height="400px">
-    </div>
-  </section>
+        <button class="login"><a href="index.html">Back to Home</a></button>
+    </section>
 
-  <section class="cards" id="team">
-    <h1>Meet the Team</h1>
-    <div class="c">
-      <div class="card">
-        <img src="./assets/images/avatar1.jpg" alt="Anjali" height="250px">
-        <h2>Anjali Sharma</h2>
-        <p>Frontend Designer & UI/UX</p>
-      </div>
-      <div class="card">
-        <img src="./assets/images/avatar2.jpg" alt="Sudha" height="250px">
-        <h2>Sudha Panthi</h2>
-        <p>Backend Developer & ML Integration</p>
-      </div>
-       <div class="card">
-        <img src="./assets/images/avatar2.jpg" alt="Priya" height="250px">
-        <h2>Priya Shrestha</h2>
-        <p>Backend Developer & ML Integration</p>
-      </div>
-      <!-- Add more team members here -->
-    </div>
-  </section>
-
-  
-<footer id="contact">
+       <footer id="contact">
         <div class="ftr">
             <ul>
                 <li><a href="#">Submit Complaint</a></li>
@@ -86,8 +93,6 @@
             </div>
         </div>
     </footer>
-
-
 
 </body>
 </html>

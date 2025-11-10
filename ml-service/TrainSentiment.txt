@@ -314,6 +314,267 @@ Cultural fest was organized very professionally.|Positive
 Canteen menu remains unchanged for months.|Neutral
 The canteen food is stale and unhygienic.|Negative
 I enjoyed the career development workshop.|Positive
+This movie was absolutely terrible and a waste of time|Negative
+Had the worst day at work today, everything went wrong|Negative
+Feeling really bad about missing the concert|Negative
+The food was disgusting and made me sick|Negative
+I hate when people are late, it's so disrespectful|Negative
+This product is awful, total garbage|Negative
+Feeling miserable and depressed today|Negative
+The service was horrible, never going back|Negative
+I'm so angry right now, this is unacceptable|Negative
+What a disappointing experience, complete letdown|Negative
+Feeling sad and lonely tonight|Negative
+This is the worst thing I've ever seen|Negative
+I'm frustrated with how things are going|Negative
+Bad news keeps coming, can't catch a break|Negative
+Terrible weather ruined my entire weekend|Negative
+I feel awful about what happened yesterday|Negative
+This is so annoying, I can't stand it|Negative
+Everything is going wrong today, what a nightmare|Negative
+Feeling stressed and overwhelmed with work|Negative
+The quality is poor and not worth the money|Negative
+I'm devastated by the news I just heard|Negative
+This hurts so much, I can't believe it|Negative
+Feeling hopeless about the situation|Negative
+What a disaster, nothing went as planned|Negative
+I'm sick of dealing with this nonsense|Negative
+The worst customer service I've ever experienced|Negative
+Feeling anxious and worried about tomorrow|Negative
+This is unfair and makes me really upset|Negative
+I regret this decision so much|Negative
+Feeling exhausted and burnt out|Negative
+Had an amazing time at the beach today|Positive
+This is absolutely wonderful, I love it|Positive
+Feeling great and excited about the new opportunity|Positive
+The best meal I've ever had, incredible|Positive
+So happy with how everything turned out|Positive
+This made my day, thank you so much|Positive
+Feeling blessed and grateful for my family|Positive
+What a fantastic performance, truly inspiring|Positive
+I'm thrilled about the good news|Positive
+Everything is perfect right now|Positive
+Love this song, it always lifts my mood|Positive
+Feeling amazing after that workout|Positive
+This is excellent quality, highly recommend|Positive
+So proud of what we accomplished today|Positive
+Beautiful weather for a wonderful day|Positive
+I'm enjoying every moment of this|Positive
+Feeling optimistic about the future|Positive
+This is brilliant, exactly what I needed|Positive
+Had a lovely conversation with an old friend|Positive
+Feeling peaceful and content today|Positive
+What a delightful surprise, made me smile|Positive
+I'm so lucky to have such great friends|Positive
+This exceeded all my expectations|Positive
+Feeling energized and ready to take on the world|Positive
+The kindness of strangers restored my faith|Positive
+Absolutely love this, it's perfect|Positive
+Feeling joyful and carefree today|Positive
+This is the best thing that happened this week|Positive
+So thankful for this opportunity|Positive
+Feeling confident about the presentation tomorrow|Positive
+Just finished my homework for tonight|Neutral
+Going to the store to pick up some milk|Neutral
+The meeting is scheduled for 3pm|Neutral
+I need to remember to call the dentist|Neutral
+Traffic was normal on the way to work|Neutral
+Watching TV before bed|Neutral
+The temperature outside is 72 degrees|Neutral
+Making dinner with chicken and rice|Neutral
+My shift starts at 9am tomorrow|Neutral
+Need to do laundry this weekend|Neutral
+The package should arrive by Thursday|Neutral
+Reading a book about history|Neutral
+Going to bed around 11pm tonight|Neutral
+The train leaves at 5:30pm|Neutral
+Need to renew my driver's license soon|Neutral
+Wearing a blue shirt today|Neutral
+The store closes at 9pm|Neutral
+Planning to clean the house later|Neutral
+Have a doctor's appointment next week|Neutral
+The movie is two hours long|Neutral
+Drinking water to stay hydrated|Neutral
+Need to check my email|Neutral
+The cat is sleeping on the couch|Neutral
+Gas prices are the same as last week|Neutral
+Need to buy new batteries|Neutral
+The library opens at 10am|Neutral
+Taking the bus downtown|Neutral
+Need to print some documents|Neutral
+The weather forecast shows clouds tomorrow|Neutral
+Have three meetings scheduled today|Neutral
+This is pretty bad, not happy with it|Negative
+Feeling bad about forgetting her birthday|Negative
+The situation is getting worse every day|Negative
+I'm uncomfortable with how things are going|Negative
+This doesn't meet my expectations at all|Negative
+Feeling uneasy about the upcoming changes|Negative
+The results were disappointing and frustrating|Negative
+I'm concerned about the lack of progress|Negative
+This is below average quality|Negative
+Not satisfied with the outcome|Negative
+Things could be going better honestly|Negative
+Feeling uncertain about this decision|Negative
+The experience left a bad taste in my mouth|Negative
+I'm worried this won't work out|Negative
+This isn't what I was hoping for|Negative
+Feeling discouraged by the feedback|Negative
+The process has been more difficult than expected|Negative
+I'm skeptical about the promises made|Negative
+This is creating unnecessary problems|Negative
+Feeling doubtful about the success of this project|Negative
+Had a really good experience at the new restaurant|Positive
+This makes me feel so happy inside|Positive
+What a wonderful way to spend the afternoon|Positive
+I'm pleased with how this turned out|Positive
+Feeling good about my progress this week|Positive
+This is such a positive development|Positive
+Everything worked out better than expected|Positive
+I'm satisfied with the quality and service|Positive
+Feeling encouraged by the support I received|Positive
+This is really working well for me|Positive
+I appreciate all the effort that went into this|Positive
+Feeling comfortable and relaxed right now|Positive
+What a pleasant surprise this was|Positive
+I'm enjoying the nice weather today|Positive
+This is a step in the right direction|Positive
+Feeling motivated to keep going|Positive
+The improvements are really noticeable|Positive
+I'm impressed by the attention to detail|Positive
+This brings me peace of mind|Positive
+Feeling hopeful about what's to come|Positive
+The movie had great acting but the plot was terrible|Neutral
+I love the design but hate the price, so conflicted|Neutral
+Happy about the promotion but sad to leave my team|Neutral
+The food was delicious but the service was awful|Neutral
+Excited for the trip but worried about the cost|Neutral
+Great product quality but terrible customer support|Neutral
+Love the new features but frustrated with the bugs|Neutral
+Glad it's over but also kind of miss it|Neutral
+The presentation went well but I'm exhausted now|Neutral
+Beautiful location but horrible weather ruined it|Neutral
+Happy with the results but the process was painful|Neutral
+Love spending time with them but they drive me crazy sometimes|Neutral
+Proud of finishing but disappointed with my time|Neutral
+The concert was amazing but the crowd was terrible|Neutral
+Grateful for the opportunity but overwhelmed by the workload|Neutral
+Nice hotel but the neighborhood was sketchy|Neutral
+Good news but it came at a bad time|Neutral
+Enjoyed the event but wish it lasted longer|Neutral
+Great idea but poor execution|Neutral
+Happy it's done but wish it turned out better|Neutral
+Love the concept but hate the implementation|Neutral
+Relieved it's finished but anxious about what's next|Neutral
+The app is useful but so frustrating to use|Neutral
+Excited about moving but going to miss this place|Neutral
+Good experience overall but had some disappointing moments|Neutral
+Love my new job but the commute is killing me|Neutral
+The book had a great start but terrible ending|Neutral
+Happy for them but a little jealous honestly|Neutral
+Appreciate the effort but not satisfied with the outcome|Neutral
+Beautiful design but completely impractical|Neutral
+Glad I went but wouldn't do it again|Neutral
+Love the taste but feel guilty about the calories|Neutral
+Proud of the team but frustrated with my own performance|Neutral
+Excited about the possibilities but scared of failure|Neutral
+Great price but questionable quality|Neutral
+Happy to help but feeling a bit taken advantage of|Neutral
+Love the energy but the noise is too much|Neutral
+Grateful for the feedback but it stings a little|Neutral
+Good workout but now I'm sore and tired|Neutral
+Impressed by some parts but disappointed by others|Neutral
+Love the convenience but miss the old way|Neutral
+Happy with the progress but still have so far to go|Neutral
+Enjoyed the company but the activity was boring|Neutral
+Great learning experience but wouldn't want to repeat it|Neutral
+Love the color but the fit is all wrong|Neutral
+Glad I tried it but probably won't again|Neutral
+Excited about the change but nervous about the unknown|Neutral
+Good food but way too expensive for what you get|Neutral
+Happy it's finally happening but wish it was sooner|Neutral
+Love the idea but execution needs serious work|Neutral
+The vacation was incredible but coming back to reality is depressing|Neutral
+Really appreciate the gift but it's not really my style|Neutral
+Excited about the new house but stressed about the mortgage|Neutral
+The party was fun but I'm dreading the cleanup|Neutral
+Love working from home but miss seeing my colleagues|Neutral
+Great sale prices but terrible selection available|Neutral
+Happy with the raise but disappointed it wasn't more|Neutral
+The weather is perfect but my allergies are killing me|Neutral
+Enjoyed the meal but not sure it was worth the wait|Neutral
+Proud of how far I've come but frustrated I'm not there yet|Neutral
+Love the new car but hate the monthly payments|Neutral
+Happy to be home but already missing vacation|Neutral
+Great workout but now everything hurts|Neutral
+Excited about the challenge but terrified of failing|Neutral
+Love the neighborhood but the traffic is unbearable|Neutral
+Happy for the opportunity but overwhelmed by responsibility|Neutral
+Beautiful apartment but the rent is outrageous|Neutral
+Enjoyed the show but the ending left me confused|Neutral
+Love the attention but feeling a bit overwhelmed|Neutral
+Happy it's Friday but dreading all the weekend chores|Neutral
+Great technology but the learning curve is frustrating|Neutral
+Proud of the accomplishment but exhausted from the effort|Neutral
+Love the new phone but miss the simplicity of my old one|Neutral
+Happy to see everyone but wish it was under better circumstances|Neutral
+Enjoyed the challenge but relieved it's finally over|Neutral
+Love the creativity but concerned about the practicality|Neutral
+Happy with the decision but second-guessing myself|Neutral
+Great location but terrible parking situation|Neutral
+Excited about the project but anxious about the deadline|Neutral
+Love the ambition but worried about burnout|Neutral
+Happy to help but feeling stretched too thin|Neutral
+Great memories but bittersweet to leave|Neutral
+Love the new features but frustrated they removed the old ones|Neutral
+Happy about the progress but impatient for more|Neutral
+Enjoyed reconnecting but reminded of why we drifted apart|Neutral
+Love the freedom but miss the structure|Neutral
+Happy it worked out but wish it happened differently|Neutral
+Great opportunity but terrible timing|Neutral
+Excited for the future but nostalgic for the past|Neutral
+Love the results but the side effects are annoying|Neutral
+Happy to be included but feel a bit out of place|Neutral
+Great value but you get what you pay for|Neutral
+Enjoyed the experience but not eager to repeat it|Neutral
+Love the idea of it but the reality is different|Neutral
+Happy with most of it but a few things bother me|Neutral
+Great company but the work is monotonous|Neutral
+Excited about learning but intimidated by the complexity|Neutral
+Love the aesthetic but it's not very functional|Neutral
+Happy to move forward but scared of what comes next|Neutral
+Glad I said yes but already regretting the commitment|Neutral
+Love the energy here but it's chaotic and stressful|Neutral
+Happy to be recognized but uncomfortable with the attention|Neutral
+Great features but too complicated for everyday use|Neutral
+Enjoyed parts of it but overall felt meh about it|Neutral
+Love the potential but disappointed with current state|Neutral
+Happy to have options but paralyzed by too many choices|Neutral
+Great start but fizzled out toward the end|Neutral
+Excited about the change but mourning what's lost|Neutral
+Love the variety but wish there was more consistency|Neutral
+Happy with the upgrade but miss some old features|Neutral
+Great in theory but problematic in practice|Neutral
+Enjoyed the conversation but left with more questions|Neutral
+Love the spontaneity but crave some stability|Neutral
+Happy to try new things but comfortable with routine|Neutral
+Great atmosphere but the drinks were overpriced|Neutral
+Excited to start fresh but carrying old baggage|Neutral
+Love the honesty but it hurt to hear|Neutral
+Happy to be independent but sometimes feel lonely|Neutral
+Great effort but the results were underwhelming|Neutral
+Enjoyed the journey but the destination disappointed|Neutral
+Love the innovation but skeptical about sustainability|Neutral
+Happy to be done but wondering if I did enough|Neutral
+Great concept but needs better execution|Neutral
+Excited about possibilities but realistic about limitations|Neutral
+Love the passion but concerned about the direction|Neutral
+Happy to compromise but feel like I gave up too much|Neutral
+Great community but some members are toxic|Neutral
+Enjoyed the freedom but missed having guidance|Neutral
+Love the flexibility but struggle with the uncertainty|Neutral
+Happy to be chosen but questioning if I'm ready|Neutral
+Great platform but privacy concerns are worrying|Neutral
 Water cooler works but takes time.|Neutral
 Wi-Fi never works in the hostel.|Negative
 Wi-Fi speed is excellent during evening hours.|Positive
@@ -418,3 +679,408 @@ Water supply gets cut off frequently.|Negative
 The hostel is well-maintained and quiet.|Positive
 The seminar was okay, not too engaging.|Neutral
 The canteen food is stale and unhygienic.|Negative
+school is very very bad|Negative
+2am feedings for the baby are fun when he is all smiles and coos|Positive
+Soooo high|Neutral
+Both of you|Neutral
+ I watched that too!!! I didnt want her to win, but she put up a good fight..lol|Neutral
+Car-warmed Sprite tastes like sore throat|Negative
+Just came 11th in cross country and beat dumbo|Neutral
+Candle wax is very enjoyable.|Positive
+which means you`re just going to have to come back to vancouver and have it our way! hahah|Neutral
+Feeling smooth like chrome|Positive
+Ew traffic|Negative
+it was amazing|Positive
+@ Barbs trying to figure out y the dsl aint connecting. I need my google. Going home to my computer if it don`t start working soon. SMH|Neutral
+I`m sick and sad .... missing out on Martini Lounge tonight|Negative
+Seems really quiet tonight...am jealous of those who are clearly having a more exciting life than me   Off to bed I think...|Neutral
+Really wishes he had some spare cash to buy the new Punch Out for Wii|Negative
+Aw, not going to Toronto anymore.|Negative
+So sorry to hear about your mom! that really sucks|Negative
+I feel for you  I hope it`s a smooth flight. Be safe! Mucho amor from Boston!|Positive
+Can`t sleep...so I`m watching HGTV. I`m afraid infomercials are about to take over|Negative
+I`m getting me & my family ready for Kaylee`s graduation! It`s gonna make me so sad.|Negative
+sweet dreams|Positive
+hay wats ur AIM? we should chat|Neutral
+. Okay kool... I might be touring all summer long but we can make it happen!|Neutral
+IN PAIN. my big toe got stomped on during the hokey cokeu. it`s throbbing. anyone have any suggestions to heal it?|Negative
+This movie was absolutely terrible and a waste of time|Negative
+Had the worst day at work today, everything went wrong|Negative
+Feeling really bad about missing the concert|Negative
+The food was disgusting and made me sick|Negative
+I hate when people are late, it's so disrespectful|Negative
+This product is awful, total garbage|Negative
+Feeling miserable and depressed today|Negative
+The service was horrible, never going back|Negative
+I'm so angry right now, this is unacceptable|Negative
+What a disappointing experience, complete letdown|Negative
+Feeling sad and lonely tonight|Negative
+This is the worst thing I've ever seen|Negative
+I'm frustrated with how things are going|Negative
+Bad news keeps coming, can't catch a break|Negative
+Terrible weather ruined my entire weekend|Negative
+I feel awful about what happened yesterday|Negative
+This is so annoying, I can't stand it|Negative
+Everything is going wrong today, what a nightmare|Negative
+Feeling stressed and overwhelmed with work|Negative
+The quality is poor and not worth the money|Negative
+I'm devastated by the news I just heard|Negative
+Love the concept but hate the implementation|Neutral
+Relieved it's finished but anxious about what's next|Neutral
+The app is useful but so frustrating to use|Neutral
+Excited about moving but going to miss this place|Neutral
+Good experience overall but had some disappointing moments|Neutral
+Love my new job but the commute is killing me|Neutral
+The book had a great start but terrible ending|Neutral
+Happy for them but a little jealous honestly|Neutral
+Appreciate the effort but not satisfied with the outcome|Neutral
+Beautiful design but completely impractical|Neutral
+Glad I went but wouldn't do it again|Neutral
+Love the taste but feel guilty about the calories|Neutral
+Proud of the team but frustrated with my own performance|Neutral
+Excited about the possibilities but scared of failure|Neutral
+Great price but questionable quality|Neutral
+Happy to help but feeling a bit taken advantage of|Neutral
+Love the energy but the noise is too much|Neutral
+Grateful for the feedback but it stings a little|Neutral
+Good workout but now I'm sore and tired|Neutral
+Impressed by some parts but disappointed by others|Neutral
+Love the convenience but miss the old way|Neutral
+Happy with the progress but still have so far to go|Neutral
+Enjoyed the company but the activity was boring|Neutral
+Great learning experience but wouldn't want to repeat it|Neutral
+Love the color but the fit is all wrong|Neutral
+Glad I tried it but probably won't again|Neutral
+Excited about the change but nervous about the unknown|Neutral
+Good food but way too expensive for what you get|Neutral
+Happy it's finally happening but wish it was sooner|Neutral
+Love the idea but execution needs serious work|Neutral
+This hurts so much, I can't believe it|Negative
+Feeling hopeless about the situation|Negative
+What a disaster, nothing went as planned|Negative
+I'm sick of dealing with this nonsense|Negative
+The worst customer service I've ever experienced|Negative
+Feeling anxious and worried about tomorrow|Negative
+This is unfair and makes me really upset|Negative
+I regret this decision so much|Negative
+Feeling exhausted and burnt out|Negative
+Had an amazing time at the beach today|Positive
+This is absolutely wonderful, I love it|Positive
+Feeling great and excited about the new opportunity|Positive
+The best meal I've ever had, incredible|Positive
+So happy with how everything turned out|Positive
+This made my day, thank you so much|Positive
+Feeling blessed and grateful for my family|Positive
+What a fantastic performance, truly inspiring|Positive
+I'm thrilled about the good news|Positive
+Everything is perfect right now|Positive
+Love this song, it always lifts my mood|Positive
+Feeling amazing after that workout|Positive
+This is excellent quality, highly recommend|Positive
+So proud of what we accomplished today|Positive
+Beautiful weather for a wonderful day|Positive
+I'm enjoying every moment of this|Positive
+Feeling optimistic about the future|Positive
+This is brilliant, exactly what I needed|Positive
+Had a lovely conversation with an old friend|Positive
+Feeling peaceful and content today|Positive
+What a delightful surprise, made me smile|Positive
+I'm so lucky to have such great friends|Positive
+This exceeded all my expectations|Positive
+Feeling energized and ready to take on the world|Positive
+The kindness of strangers restored my faith|Positive
+Absolutely love this, it's perfect|Positive
+Feeling joyful and carefree today|Positive
+This is the best thing that happened this week|Positive
+So thankful for this opportunity|Positive
+Feeling confident about the presentation tomorrow|Positive
+Just finished my homework for tonight|Neutral
+Going to the store to pick up some milk|Neutral
+The meeting is scheduled for 3pm|Neutral
+I need to remember to call the dentist|Neutral
+Traffic was normal on the way to work|Neutral
+Watching TV before bed|Neutral
+The temperature outside is 72 degrees|Neutral
+Making dinner with chicken and rice|Neutral
+My shift starts at 9am tomorrow|Neutral
+Need to do laundry this weekend|Neutral
+The package should arrive by Thursday|Neutral
+Reading a book about history|Neutral
+Going to bed around 11pm tonight|Neutral
+The train leaves at 5:30pm|Neutral
+Need to renew my driver's license soon|Neutral
+Wearing a blue shirt today|Neutral
+The store closes at 9pm|Neutral
+Planning to clean the house later|Neutral
+Have a doctor's appointment next week|Neutral
+The movie is two hours long|Neutral
+Drinking water to stay hydrated|Neutral
+Need to check my email|Neutral
+The cat is sleeping on the couch|Neutral
+Gas prices are the same as last week|Neutral
+Need to buy new batteries|Neutral
+The library opens at 10am|Neutral
+Taking the bus downtown|Neutral
+Need to print some documents|Neutral
+The weather forecast shows clouds tomorrow|Neutral
+Have three meetings scheduled today|Neutral
+This is pretty bad, not happy with it|Negative
+Feeling bad about forgetting her birthday|Negative
+The situation is getting worse every day|Negative
+I'm uncomfortable with how things are going|Negative
+This doesn't meet my expectations at all|Negative
+Feeling uneasy about the upcoming changes|Negative
+The results were disappointing and frustrating|Negative
+I'm concerned about the lack of progress|Negative
+This is below average quality|Negative
+Not satisfied with the outcome|Negative
+Things could be going better honestly|Negative
+Feeling uncertain about this decision|Negative
+The experience left a bad taste in my mouth|Negative
+I'm worried this won't work out|Negative
+This isn't what I was hoping for|Negative
+Feeling discouraged by the feedback|Negative
+The process has been more difficult than expected|Negative
+I'm skeptical about the promises made|Negative
+This is creating unnecessary problems|Negative
+Feeling doubtful about the success of this project|Negative
+Had a really good experience at the new restaurant|Positive
+This makes me feel so happy inside|Positive
+What a wonderful way to spend the afternoon|Positive
+I'm pleased with how this turned out|Positive
+Feeling good about my progress this week|Positive
+This is such a positive development|Positive
+Everything worked out better than expected|Positive
+I'm satisfied with the quality and service|Positive
+Feeling encouraged by the support I received|Positive
+This is really working well for me|Positive
+I appreciate all the effort that went into this|Positive
+Feeling comfortable and relaxed right now|Positive
+What a pleasant surprise this was|Positive
+I'm enjoying the nice weather today|Positive
+This is a step in the right direction|Positive
+Feeling motivated to keep going|Positive
+The improvements are really noticeable|Positive
+I'm impressed by the attention to detail|Positive
+This brings me peace of mind|Positive
+Feeling hopeful about what's to come|Positive
+The new cafeteria menu has more variety now|Positive
+Assignment submission deadline is next Monday|Neutral
+The elevators are constantly out of order|Negative
+Our professor explains concepts very clearly|Positive
+Class timings are posted on the notice board|Neutral
+Parking lot security is completely inadequate|Negative
+The campus garden is beautifully maintained|Positive
+Bus schedule changes every semester|Neutral
+Computer lab equipment is outdated and slow|Negative
+Really appreciate the updated curriculum|Positive
+Fire drill happens once a month|Neutral
+The building maintenance is severely lacking|Negative
+Loved the guest lecture series this semester|Positive
+Library has extended hours during exams|Neutral
+Internet connection drops every few minutes|Negative
+The sports facilities are top-notch|Positive
+Registration opens at 9am sharp|Neutral
+Drinking water quality has deteriorated badly|Negative
+The mentorship program is incredibly helpful|Positive
+Office hours are from 10 to 4|Neutral
+Garbage bins overflow regularly near hostels|Negative
+Student counseling services are excellent|Positive
+Attendance is taken at the start of class|Neutral
+Lab equipment is broken more often than working|Negative
+The annual tech fest was brilliantly organized|Positive
+Cafeteria accepts both cash and card|Neutral
+Washrooms smell horrible all the time|Negative
+Teaching assistants are very supportive|Positive
+Semester break starts on December 20|Neutral
+Power cuts happen during important lectures|Negative
+The scholarship process was smooth and fair|Positive
+ID cards are required for library access|Neutral
+Ventilation in labs is absolutely terrible|Negative
+Campus placement support exceeded my expectations|Positive
+The bulletin board gets updated weekly|Neutral
+Stray dogs create safety concerns at night|Negative
+Research facilities are state of the art|Positive
+Parking fees are due by the 5th|Neutral
+Food quality has gone downhill drastically|Negative
+The career guidance workshop was very insightful|Positive
+Campus closes at 10pm on weekdays|Neutral
+Medical room lacks basic first aid supplies|Negative
+Instructors are passionate about their subjects|Positive
+Bus fare is 50 rupees per trip|Neutral
+Hostel rooms have severe moisture problems|Negative
+The industry collaboration program is fantastic|Positive
+Exam hall is in block C|Neutral
+Nobody responds to maintenance complaints ever|Negative
+Really enjoyed the cultural diversity on campus|Positive
+Canteen opens at 7am daily|Neutral
+The complaint redressal system is a complete joke|Negative
+Lab instructors are patient and knowledgeable|Positive
+Winter holidays last for three weeks|Neutral
+Street lights don't work in many areas|Negative
+The innovation lab has amazing resources|Positive
+Course material is available on the portal|Neutral
+Cleaning staff never shows up on time|Negative
+Got great career advice from the placement cell|Positive
+Guest wifi password changes monthly|Neutral
+Security guards are rude and unhelpful|Negative
+The debate club activities are engaging|Positive
+Classes resume after Diwali break|Neutral
+Rodent problem in the basement is disgusting|Negative
+Professors are accessible and approachable|Positive
+Semester fee payment is through online portal|Neutral
+AC in auditorium hasn't worked in months|Negative
+The peer tutoring program is really beneficial|Positive
+Lunch break is from 1 to 2pm|Neutral
+Nobody cleans the corridors anymore|Negative
+Campus recruitment drives are well organized|Positive
+Library books can be borrowed for two weeks|Neutral
+Hostel warden is unreasonable and strict|Negative
+The hackathon was an amazing learning experience|Positive
+Tea is available in the faculty lounge|Neutral
+Plumbing issues persist for weeks without repair|Negative
+Academic advisors provide excellent guidance|Positive
+Documents need to be submitted in triplicate|Neutral
+Cockroach infestation in ground floor classrooms|Negative
+The coding bootcamp was extremely valuable|Positive
+Visitor entry requires prior approval|Neutral
+Mold growth on hostel walls is alarming|Negative
+Student government is doing a commendable job|Positive
+Dress code is business casual|Neutral
+Phone signals are terrible inside buildings|Negative
+The internship program opened great opportunities|Positive
+Transport facility is available till 8pm|Neutral
+No soap or tissue in any of the restrooms|Negative
+Really proud of our college's accreditation|Positive
+Final exams start in the first week of May|Neutral
+Hot water supply never works in winters|Negative
+The study abroad program is well structured|Positive
+Photocopy shop is near the main gate|Neutral
+Staff treats students with complete disrespect|Negative
+Workshops on soft skills are very practical|Positive
+Campus map is available at the entrance|Neutral
+No emergency exits marked anywhere|Negative
+The alumni network is incredibly supportive|Positive
+Fees can be paid in installments|Neutral
+Fire extinguishers are all expired|Negative
+Project lab facilities are impressive|Positive
+Biometric attendance system is installed|Neutral
+Ragging incidents are not handled seriously|Negative
+The faculty development programs are excellent|Positive
+Graduation ceremony is in March|Neutral
+Administration is corrupt and unfair|Negative
+The robotics lab equipment is cutting edge|Positive
+Office accepts queries via email too|Neutral
+Sexual harassment complaints are ignored|Negative
+Study groups have improved my understanding|Positive
+Holiday list is published at year start|Neutral
+Discrimination based on background is rampant|Negative
+The entrepreneurship cell is very active|Positive
+Lockers are assigned in the first week|Neutral
+Favoritism in grading is painfully obvious|Negative
+Campus infrastructure is modern and functional|Positive
+Name tags must be worn at all times|Neutral
+Mental health support is completely absent|Negative
+The interdisciplinary courses are enriching|Positive
+Submission boxes are near the department office|Neutral
+Bribes are expected for basic services|Negative
+Research opportunities are abundant here|Positive
+Medical checkup is mandatory for freshers|Neutral
+Bullying by seniors is a serious problem|Negative
+The seminar halls are well equipped|Positive
+Grievance forms are available online|Neutral
+Professors show up late or cancel classes frequently|Negative
+Industry experts regularly visit our campus|Positive
+Lost and found is managed by security|Neutral
+Marks are given arbitrarily without transparency|Negative
+The laboratory safety protocols are thorough|Positive
+Notice board is located on the second floor|Neutral
+Zero accountability for mismanagement|Negative
+This assignment is killing me slowly|Negative
+Cannot wait for the concert next week|Positive
+The presentation is scheduled for Thursday|Neutral
+My roommate never cleans up the mess|Negative
+Best decision I made this year|Positive
+Meeting point is at the fountain|Neutral
+This headache won't go away at all|Negative
+Feeling so grateful for my support system|Positive
+Train departs from platform number 3|Neutral
+The delay is causing so much frustration|Negative
+This opportunity changed my life completely|Positive
+Coffee shop is two blocks down|Neutral
+Totally regretting signing up for this|Negative
+The team victory was absolutely thrilling|Positive
+Documents should be stapled not clipped|Neutral
+My laptop crashed and I lost everything|Negative
+This playlist is perfect for studying|Positive
+The form requires three references|Neutral
+Completely exhausted from all this travel|Negative
+Finally achieved my long term goal|Positive
+Temperature will drop tonight significantly|Neutral
+This noise is driving me absolutely insane|Negative
+The surprise party was so thoughtful|Positive
+Elevator is currently under maintenance|Neutral
+My back pain is getting unbearable|Negative
+So relieved that everything worked out|Positive
+Flight boards from gate B17|Neutral
+This traffic jam is wasting my time|Negative
+The renovation looks stunning and modern|Positive
+Parking is on a first come basis|Neutral
+Feeling betrayed by false promises|Negative
+This internship is teaching me so much|Positive
+Store inventory is checked monthly|Neutral
+The service charge was not mentioned before|Negative
+My mentor's advice has been invaluable|Positive
+Returns are accepted within 30 days|Neutral
+This product broke on the first use|Negative
+The sunset view from here is breathtaking|Positive
+Passwords expire every 90 days|Neutral
+My joints ache in this cold weather|Negative
+Finally found my dream apartment|Positive
+The invoice is due upon receipt|Neutral
+This policy change is completely unreasonable|Negative
+The collaboration was productive and smooth|Positive
+Packages are delivered between 9 and 5|Neutral
+My patience is wearing extremely thin|Negative
+This promotion is a huge milestone|Positive
+Receipts must be kept for warranty|Neutral
+The cancellation fee is ridiculously high|Negative
+This friendship means the world to me|Positive
+The tutorial is available in PDF format|Neutral
+My luggage was damaged during transit|Negative
+This recognition truly made my day|Positive
+Conference call is at 2pm EST|Neutral
+The constant interruptions are maddening|Negative
+My garden is finally blooming beautifully|Positive
+Timezone conversion can be confusing|Neutral
+This medicine has terrible side effects|Negative
+The achievement unlocked so much potential|Positive
+Reservations must be made 24 hours ahead|Neutral
+My phone battery drains way too fast|Negative
+This charity event was deeply moving|Positive
+The warranty covers parts and labor|Neutral
+This relationship is toxic and draining|Negative
+The sunset cruise was absolutely magical|Positive
+Office supplies are restocked on Tuesdays|Neutral
+My motivation is at an all time low|Negative
+This recipe turned out better than expected|Positive
+License renewal can be done online|Neutral
+The neighbors are inconsiderate and loud|Negative
+This award validates all my hard work|Positive
+Currency exchange rates fluctuate daily|Neutral
+This injury is taking forever to heal|Negative
+The community support has been overwhelming|Positive
+Forms are processed in order received|Neutral
+My confidence has hit rock bottom|Negative
+This adventure was absolutely unforgettable|Positive
+Shipping takes 5 to 7 business days|Neutral
+The quality degraded after the first wash|Negative
+This feedback helped me grow immensely|Positive
+The facility is wheelchair accessible|Neutral
+This mistake cost me the opportunity|Negative
+The atmosphere here is warm and welcoming|Positive
+Appointments can be rescheduled once|Neutral
+The attitude of staff is appalling|Negative
+This journey taught me valuable lessons|Positive
+Credit card payments incur a small fee|Neutral
+This scandal has ruined the reputation|Negative

@@ -57,7 +57,7 @@ document.getElementById('loginForm').onsubmit = async function(e) {
             }
         } catch (fetchError) {
             console.error('Fetch error:', fetchError);
-            throw new Error('Failed to connect to the server. Please make sure the server is running.');
+            throw new Error('Invalid credentials');
         }
         
         const result = await res.json();
